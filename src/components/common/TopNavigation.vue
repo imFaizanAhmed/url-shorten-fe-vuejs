@@ -2,7 +2,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-brand">
-                <img alt="Vue logo" src="../../assets/logo.png" class="nav-logo">
+                <img :src="getStaticResourceUrl('icons/hoses-icon.svg')" alt="Vue logo" class="nav-logo">
                 <span class="brand-text">URL Shortener</span>
             </div>
             <div class="nav-links">
@@ -22,12 +22,16 @@
 <script>
 import HomeIcon from '../svgs/HomeIcon.vue';
 import LinkIcon from '../svgs/LinkIcon.vue';
+import { utilService } from '@/services/utilService';
 
 export default {
     name: 'TopNavigation',
     components: {
         HomeIcon,
         LinkIcon
+    },
+    methods: {
+        getStaticResourceUrl: utilService.getStaticResourceUrl
     }
 }
 </script>
