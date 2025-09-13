@@ -27,10 +27,7 @@
                 :src="getStaticResourceUrl('icons/error.svg')" 
                 alt="error" 
                 class="icon" />
-              <img v-else 
-                :src="getStaticResourceUrl('icons/link.svg')" 
-                alt="links" 
-                class="icon" />
+              <LinkIcon />
             </div>
           </div>
           <button 
@@ -124,9 +121,13 @@
 
 <script>
 import { utilService } from '@/services/utilService';
+import LinkIcon from '../components/svgs/LinkIcon.vue';
 
 export default {
   name: 'url-shorten',
+  components: {
+    LinkIcon
+  },
   data() {
     return {
       longUrl: '',
