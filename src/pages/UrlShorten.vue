@@ -70,13 +70,14 @@
                   class="copy-btn"
                   :class="{ copied: copiedIndex === index }"
                 >
-                  <svg v-if="copiedIndex === index" class="icon" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                  </svg>
-                  <svg v-else class="icon" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"></path>
-                    <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"></path>
-                  </svg>
+                  <img v-if="copiedIndex === index"
+                    :src="getStaticResourceUrl('icons/copy.svg')"
+                    alt="success" 
+                    class="icon" />
+                  <img v-else
+                    :src="getStaticResourceUrl('icons/tick.svg')"
+                    alt="success" 
+                    class="icon" />
                   {{ copiedIndex === index ? 'Copied!' : 'Copy' }}
                 </button>
               </div>
@@ -88,27 +89,30 @@
       <div class="features">
         <div class="feature">
           <div class="feature-icon">
-            <svg class="icon" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
-            </svg>
+            <img
+              :src="getStaticResourceUrl('icons/lock.svg')"
+              alt="secure" 
+              class="icon" />
           </div>
           <h3>Secure</h3>
           <p>Your URLs are processed securely</p>
         </div>
         <div class="feature">
           <div class="feature-icon">
-            <svg class="icon" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.293l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd" />
-            </svg>
+            <img
+              :src="getStaticResourceUrl('icons/lock.svg')"
+              alt="secure" 
+              class="icon" />
           </div>
           <h3>Fast</h3>
           <p>Instant URL shortening</p>
         </div>
         <div class="feature">
           <div class="feature-icon">
-            <svg class="icon" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"></path>
-            </svg>
+            <img
+              :src="getStaticResourceUrl('icons/share.svg')"
+              alt="secure" 
+              class="icon" />
           </div>
           <h3>Shareable</h3>
           <p>Easy to share on any platform</p>
