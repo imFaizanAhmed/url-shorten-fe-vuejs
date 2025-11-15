@@ -7,16 +7,21 @@
     <main class="main-content">
       <router-view />
     </main>
+
+    <!-- Footer -->
+    <FooterComponent />
   </div>
 </template>
 
 <script>
 import TopNavigation from './components/common/TopNavigation.vue';
+import FooterComponent from './components/common/footer.vue';
 
 export default {
   name: 'App',
   components: {
-    TopNavigation
+    TopNavigation,
+    FooterComponent
   }
 }
 </script>
