@@ -121,6 +121,7 @@
 
 <script>
 import { utilService } from '@/services/utilService';
+import { apiService } from '@/services/apiService';
 import LinkIcon from '../components/svgs/LinkIcon.vue';
 
 export default {
@@ -140,6 +141,7 @@ export default {
   },
   methods: {
     getStaticResourceUrl: utilService.getStaticResourceUrl,
+    
     validateUrl() {
       this.errorMessage = '';
       
@@ -148,19 +150,13 @@ export default {
         return;
       }
 
-      // Basic URL validation
-      const urlRegex = new RegExp(
-        /^(https?):\/\/([a-zA-Z0-9-]+\.)*([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?(\/.*)?$/
-      );
-      // const urlPattern = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+      // Use the API service validation
+      this.isValidUrl = apiService.isValidUrl(this.longUrl);
       
-      if (!urlRegex.test(this.longUrl)) {
-        this.errorMessage = 'Please enter a valid URL';
-        this.isValidUrl = false;
+      if (!this.isValidUrl) {
+        this.errorMessage = 'Please enter a valid URL (e.g., https://example.com)';
         return;
       }
-
-      this.isValidUrl = true;
     },
 
     async shortenUrl() {
@@ -169,25 +165,65 @@ export default {
       this.isLoading = true;
       this.errorMessage = '';
 
+      // Normalize the URL (add protocol if missing) - move outside try block
+      const normalizedUrl = apiService.normalizeUrl(this.longUrl);
+
+      try {
+        // Call the real API
+        const response = await apiService.shortenUrl(normalizedUrl);
+
+        // Add the new shortened URL to the list
+        this.shortenedUrls.unshift({
+          original: normalizedUrl,
+          shortened: response.short_url,
+          id: response.short_code,
+          createdAt: new Date(),
+          clicks: response.clicks || 0,
+          expiresAt: new Date() + 24 * 60 * 60 * 1000 || null
+        });
+
+        // Clear the input
+        this.longUrl = '';
+        this.isValidUrl = false;
+
+      } catch (error) {
+        console.error('Error shortening URL:', error);
+        
+        // Show user-friendly error message
+        if (error.message.includes('Network') || error.message.includes('fetch')) {
+          this.errorMessage = 'Unable to connect to the server. Please check your internet connection and try again.';
+        } else if (error.message.includes('Invalid URL')) {
+          this.errorMessage = 'The URL you entered is not valid. Please check and try again.';
+        } else {
+          this.errorMessage = error.message || 'Failed to shorten URL. Please try again.';
+        }
+        
+        // Fallback to mock data in development if API is not available
+        if (process.env.NODE_ENV === 'development' && error.message.includes('fetch')) {
+          console.warn('API not available, using mock data for development');
+          await this.mockShortenUrl(normalizedUrl);
+        }
+      } finally {
+        this.isLoading = false;
+      }
+    },
+
+    // Fallback mock method for development
+    async mockShortenUrl(url) {
       try {
         // Simulate API call delay
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise(resolve => setTimeout(resolve, 800));
         
-        // Mock URL shortening - in real app, this would be an API call
         const shortId = Math.random().toString(36).substring(2, 8);
         const shortenedUrl = `https://short.ly/${shortId}`;
 
-        // Add protocol if missing
-        let processedUrl = this.longUrl;
-        if (!processedUrl.startsWith('http://') && !processedUrl.startsWith('https://')) {
-          processedUrl = 'https://' + processedUrl;
-        }
-
         this.shortenedUrls.unshift({
-          original: processedUrl,
+          original: url,
           shortened: shortenedUrl,
           id: shortId,
-          createdAt: new Date()
+          createdAt: new Date(),
+          clicks: 0,
+          expiresAt: null
         });
 
         this.longUrl = '';
@@ -195,8 +231,6 @@ export default {
 
       } catch (error) {
         this.errorMessage = 'Failed to shorten URL. Please try again.';
-      } finally {
-        this.isLoading = false;
       }
     },
 
