@@ -4,8 +4,17 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <!-- App Icons & Favicons -->
+    <link rel="icon" type="image/svg+xml" href="<%= BASE_URL %>static/icons/hoses-icon.svg">
+    <link rel="icon" type="image/x-icon" href="<%= BASE_URL %>static/icons/hoses-icon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="<%= BASE_URL %>static/icons/hoses-icon.svg">
+    <meta name="theme-color" content="#667eea">
+    <!-- Cache-busting query parameter to force favicon reload -->
+    <link rel="shortcut icon" type="image/svg+xml" href="<%= BASE_URL %>static/icons/hoses-icon.svg?v=2">
+    <title>URL Shortener - Fast, Secure Link Shortening</title>
+    <meta name="description" content="Fast, secure, and reliable URL shortening service. Transform your long URLs into short, shareable links.">
+    <meta name="keywords" content="URL shortener, link shortener, short URL, link management">
+    <meta name="author" content="URL Shortener App">
   </head>
   <body>
     <noscript>
